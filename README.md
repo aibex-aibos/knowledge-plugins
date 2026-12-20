@@ -1,0 +1,43 @@
+# knowledge-plugins
+
+Die Plugin-Regel von AIbex AIBOS: das **AIBOS-Plugin-Interface** (`api: 1`) für native AIBOS-Apps auf macOS, Windows und Linux. Ein Plugin ist ein Ordner mit `plugin.json` und Web-Dateien, der eine native App, etwa das AIBOS-Studio, um Ansichten und Befehle erweitert; die App ist der Host und bietet dem Plugin über `window.aibos` die Host-API. Das Paket bringt die Regel für Assistenten, eine Referenz für den Bau von Plugins und Hosts und den Prüfbefehl `plugin-check`.
+
+## Voraussetzung
+
+AIBOS 0.8 oder neuer unter 1.0, Vault gebunden; `python3` ab 3.9 (nur Standardbibliothek) für `plugin-check`.
+
+## Holen
+
+```bash
+~/.aibos/bin/aibos --fetch knowledge-plugins
+```
+
+Danach steht die Regel *Plugin-Interface* im Master-Kontext des Projekts und seiner Unterprojekte; die Referenz ist dort als verfügbares Wissen genannt.
+
+## Inhalt
+
+| Teil | Zweck |
+|---|---|
+| `knowledge/@Rule/Plugins/Plugin-Interface.md` | Regel für Assistenten: Begriffe, feste Regeln für Plugin und Host, wann welche Referenz zu lesen ist, Prüfung nach dem Bau |
+| `knowledge/@@Plugins/01 Plugin schreiben.md` | Aufbau, Schritte und ein vollständiges Beispiel |
+| `knowledge/@@Plugins/02 plugin.json.md` | Felder und Gültigkeit der Beschreibung, Befehle und Ziele |
+| `knowledge/@@Plugins/03 Host-API.md` | Brücke, Methoden, Ereignisse, Fehler, Rechte, Versionen |
+| `knowledge/@@Plugins/04 Host bauen.md` | Pflichten eines Hosts, Hinweise je Plattform, Prüfliste |
+| `knowledge/@@Plugins/05 Web-Basis.md` | Web-Techniken, auf die sich eine Ansicht verlassen darf, und Stand der Prüfung |
+| `commands/plugin-check` | Befehl für `aibos --run plugin-check`; Bash-Hülle um `check/plugin_check.py` |
+
+## Aufruf
+
+```bash
+~/.aibos/bin/aibos --run plugin-check <plugin-ordner>
+```
+
+Der Befehl liest nur. Er prüft `plugin.json` (Pflichtfelder, Ansichten, Befehle, Rechte, Netz) und sucht in HTML-, JS- und CSS-Dateien nach absoluten Adressen außerhalb von `network` und nach Aufrufen der Host-API ohne das nötige Recht. Je Verstoß eine Zeile, am Ende `plugin-check: ohne Meldung` bzw. `plugin-check: <n> Meldungen`. Exit 0 heißt ohne Meldung, 1 mit Meldungen, 2 Aufruf falsch. Die Suche in den Dateien arbeitet im Text und findet nicht jede Stelle; sie ersetzt die Prüfung des Hosts nicht.
+
+## Plugins als Paket
+
+Ein Plugin wird als Paket `plugin-<name>` mit `type: plugin` und dem Ordner `plugin/` ausgeliefert. Der Kernel von AIBOS kennt diesen Typ noch nicht; dieses Paket enthält selbst kein Plugin.
+
+## Lizenz
+
+Apache-2.0, siehe `LICENSE` und `NOTICE`.
