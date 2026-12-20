@@ -10,4 +10,4 @@ Umsetzungsplan 0.1 (Konzeptprojekt `A-AIBOS/AP-Plugin-Rule`, Memo 03), freigegeb
 | 4 | Befehl `plugin-check` | ☑ | `commands/plugin-check`, `check/plugin_check.py`; `test_plugin_check.py`: 22 Tests OK |
 | 5 | README und Prüfung | ☑ | `README.md` in der Form der Endversion; `anja-pruefen` ohne Befund |
 | 6 | Abnahmetest trocken prüfen | ☑ | A1, A2, A3, A7, A8 mit Wegwerf-Kandidat geprüft; Spec 02 nachgeführt (Konzeptprojekt, Memo 05) |
-| 7 | Kandidat und Abnahme | ☐ | |
+| 7 | Kandidat und Abnahme | ☑ | Kandidat `v0.1.0-rc1` zur Abnahme; Ergebnis der Abnahme in `@Plan/Report.md` des Konzeptprojekts |
