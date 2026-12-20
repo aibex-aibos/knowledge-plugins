@@ -1,0 +1,13 @@
+# STATUS — knowledge-plugins 0.1.0
+
+Umsetzungsplan 0.1 (Konzeptprojekt `A-AIBOS/AP-Plugin-Rule`, Memo 03), freigegeben in Memo 04.
+
+| # | Schritt | Stand | Ergebnis |
+|---|---|---|---|
+| 1 | Paket-Repo anlegen | ☑ | `manifest.yaml`, `LICENSE`, `NOTICE`, `STATUS.md`; `/@Package/` in der `.gitignore` des Konzeptprojekts |
+| 2 | Regel schreiben | ☐ | |
+| 3 | Referenz schreiben | ☐ | |
+| 4 | Befehl `plugin-check` | ☐ | |
+| 5 | README und Prüfung | ☐ | |
+| 6 | Abnahmetest trocken prüfen | ☐ | |
+| 7 | Kandidat und Abnahme | ☐ | |
