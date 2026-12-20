@@ -5,7 +5,7 @@ Umsetzungsplan 0.1 (Konzeptprojekt `A-AIBOS/AP-Plugin-Rule`, Memo 03), freigegeb
 | # | Schritt | Stand | Ergebnis |
 |---|---|---|---|
 | 1 | Paket-Repo anlegen | ☑ | `manifest.yaml`, `LICENSE`, `NOTICE`, `STATUS.md`; `/@Package/` in der `.gitignore` des Konzeptprojekts |
-| 2 | Regel schreiben | ☐ | |
+| 2 | Regel schreiben | ☑ | `knowledge/@Rule/Plugins/Plugin-Interface.md`, 53 Zeilen, tragender Satz wörtlich |
 | 3 | Referenz schreiben | ☐ | |
 | 4 | Befehl `plugin-check` | ☐ | |
 | 5 | README und Prüfung | ☐ | |
