@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# knowledge-plugins: Hülle für "aibos --run plugin-check <plugin-ordner>" (Spec 02, Befehl plugin-check).
+# aibos --run startet Befehle mit bash; die Prüfung ist Python ab 3.9, nur Standardbibliothek.
+pkg="${AIBOS_PACKAGE:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
+exec python3 -I "$pkg/check/plugin_check.py" "$@"

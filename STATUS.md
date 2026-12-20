@@ -7,7 +7,7 @@ Umsetzungsplan 0.1 (Konzeptprojekt `A-AIBOS/AP-Plugin-Rule`, Memo 03), freigegeb
 | 1 | Paket-Repo anlegen | ☑ | `manifest.yaml`, `LICENSE`, `NOTICE`, `STATUS.md`; `/@Package/` in der `.gitignore` des Konzeptprojekts |
 | 2 | Regel schreiben | ☑ | `knowledge/@Rule/Plugins/Plugin-Interface.md`, 53 Zeilen, tragender Satz wörtlich |
 | 3 | Referenz schreiben | ☑ | fünf Dokumente in `knowledge/@@Plugins/`; alle 72 Namen aus Spec 01 vorhanden, kein neuer Name des Interface |
-| 4 | Befehl `plugin-check` | ☐ | |
+| 4 | Befehl `plugin-check` | ☑ | `commands/plugin-check`, `check/plugin_check.py`; `test_plugin_check.py`: 22 Tests OK |
 | 5 | README und Prüfung | ☐ | |
 | 6 | Abnahmetest trocken prüfen | ☐ | |
 | 7 | Kandidat und Abnahme | ☐ | |
