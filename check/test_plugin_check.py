@@ -127,6 +127,17 @@ class Files(Case):
         out = self.make(self.desc(permissions=["viewer.open"]))
         self.assertEqual(out, ["app.js:1: fs.list braucht das Recht fs.read"])
 
+    def test_thumbnail_needs_fs_read(self):
+        files = {"index.html": INDEX,
+                 "app.js": "const { url } = await aibos.call('fs.thumbnail', { path: 'a.png', size: 128 });\n"}
+        self.assertEqual(self.make(self.desc(permissions=["viewer.open"]), files),
+                         ["app.js:1: fs.thumbnail braucht das Recht fs.read"])
+        self.assertEqual(self.make(VALID, files), [])
+
+    def test_data_url_is_not_an_address(self):
+        files = {"index.html": INDEX, "app.js": APP_JS + "img.src = 'data:image/png;base64,iVBORw0KGgo=';\n"}
+        self.assertEqual(self.make(VALID, files), [])
+
     def test_absolute_address(self):
         files = {"index.html": INDEX + '<script src="https://cdn.example.com/lib.js"></script>\n', "app.js": APP_JS}
         out = self.make(VALID, files)

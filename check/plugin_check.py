@@ -20,6 +20,7 @@ RIGHT_OF = {
     "fs.list": "fs.read",
     "fs.tree": "fs.read",
     "fs.readText": "fs.read",
+    "fs.thumbnail": "fs.read",
     "viewer.open": "viewer.open",
     "chat.new": "chat.new",
     "chat.send": "chat.send",

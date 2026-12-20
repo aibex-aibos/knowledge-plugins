@@ -17,6 +17,7 @@ Das nächstgelegene Plugin gewinnt, wie bei jedem Element in AIBOS. Ein Host ohn
 - **Dateien nur aus dem Plugin:** Der Host liefert auf Anfragen der Ansicht nur Dateien aus dem Ordner des Plugins; eine Adresse, die hinausführt, beantwortet er mit einem Fehler.
 - **Typen:** Der Host sendet mindestens diese Typen: `.html` `text/html`, `.js` und `.mjs` `text/javascript`, `.css` `text/css`, `.json` `application/json`, `.wasm` `application/wasm`, `.svg` `image/svg+xml`, `.png` `image/png`, `.jpg` `image/jpeg`. Ohne `text/javascript` lädt ein Browser keine Module.
 - **Netz:** Der Host sperrt jeden Abruf außerhalb des eigenen Ursprungs, außer zu den Ursprüngen aus `network`.
+- **Data-URLs:** Bilder aus `data:`-Adressen (etwa das Ergebnis von `fs.thumbnail`) lässt der Host in `<img>`, CSS und Canvas zu; sie sind kein Abruf aus dem Netz.
 - **Kein Zugriff auf Dateien:** Eine Ansicht liest keine Datei des Rechners über `file://` oder einen anderen Weg; Daten kommen nur über die Host-API.
 - **Träge:** Der Host liest beim Start nur die Beschreibungen; eine Ansicht lädt er erst, wenn sie geöffnet wird.
 - **Fragment:** Der Host darf beim Öffnen ein Fragment anhängen (`#…`); die Ansicht darf es als Vorwahl lesen.
@@ -64,6 +65,6 @@ Die Bausteine, mit denen sich die Pflichten auf den drei Plattformen erfüllen l
 5. Abrufe außerhalb des Ursprungs gesperrt, außer zu `network`.
 6. `window.aibos` steht vor dem ersten Skript bereit; `aibos.ready` liefert `host.info`.
 7. Ein Aufruf ohne Recht ergibt `permission-denied`, eine fehlende Fähigkeit `unsupported`.
-8. `fs.*` liefert nichts, was mit `.` beginnt, und nichts aus `@Secret/`; Pfade außerhalb des Ziels ergeben `outside-target`.
+8. `fs.*` liefert nichts, was mit `.` beginnt, und nichts aus `@Secret/`; Pfade außerhalb des Ziels ergeben `outside-target`. Bietet der Host `fs.thumbnail`, nennt er die Fähigkeit in `host.info`, liefert für PNG und JPEG eine Data-URL mit längster Kante höchstens `size`, für andere Dateien `unsupported`, und lässt `data:`-Bilder in der Ansicht zu.
 9. Befehle stehen im Menü bzw. Kontextmenü passender Ziele; ein neues Ziel erreicht eine offene Ansicht als `view.target`.
 10. Die CSS-Variablen `--aibos-*` und `color-scheme` sind gesetzt und folgen dem Wechsel zwischen hell und dunkel.
