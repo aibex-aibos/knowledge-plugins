@@ -40,11 +40,12 @@ Pfade in `params` sind relativ zum Ziel der Ansicht; `""` ist das Ziel selbst. E
 | `fs.list` `{ path }` | `fs.read` | `fs` | `{ entries }`, je Eintrag `{ name, kind, size, modified, project, drawer }`; `kind` ist `file` oder `folder` |
 | `fs.tree` `{ path, depth }` | `fs.read` | `fs` | der Baum bis zur Tiefe `depth` (Standard 3, höchstens 8): `{ name, kind, size, children, truncated }`; die Größe eines Ordners ist die Summe seines Inhalts |
 | `fs.readText` `{ path, maxBytes }` | `fs.read` | `fs` | `{ text, truncated }`; Standard und Obergrenze von `maxBytes` ist 1 MiB; keine Textdatei ergibt `unsupported` |
-| `fs.thumbnail` `{ path, size }` | `fs.read` | `fs.thumbnail` | `{ url, width, height }`: ein verkleinertes Vorschaubild der Bilddatei als Data-URL (`data:image/png;base64,…` oder `data:image/jpeg;base64,…`), Seitenverhältnis erhalten, längste Kante höchstens `size` Pixel; `size` Standard 256, höchstens 1024, sonst `invalid-params`. Ein kleineres Bild wird nicht vergrößert. Mindestens PNG und JPEG; eine andere Datei, auch SVG, ergibt `unsupported` |
+| `fs.thumbnail` `{ path, size, at }` | `fs.read` | `fs.thumbnail`, für Videos `fs.thumbnail.video` | `{ url, width, height }`: ein verkleinertes Vorschaubild der Bilddatei als Data-URL (`data:image/png;base64,…` oder `data:image/jpeg;base64,…`), Seitenverhältnis erhalten, längste Kante höchstens `size` Pixel; `size` Standard 256, höchstens 1024, sonst `invalid-params`. Ein kleineres Bild wird nicht vergrößert. Mindestens PNG und JPEG; eine andere Datei, auch SVG, ergibt `unsupported`, ein Video nur ohne `fs.thumbnail.video` (*Vorschau aus Videos*) |
 | `viewer.open` `{ path }` | `viewer.open` | `viewer` | öffnet die Datei im Betrachter des Hosts |
 | `chat.new` `{ path }` | `chat.new` | `chat` | beginnt einen neuen Chat im Projekt des Pfads |
 | `chat.send` `{ text }` | `chat.send` | `chat` | sendet den Text in den aktiven Chat, als hätte der Anwender ihn getippt; der Host darf vorher fragen |
 
+- **Vorschau aus Videos:** Bietet der Host die Fähigkeit `fs.thumbnail.video`, nimmt `fs.thumbnail` auch Videodateien an, mindestens MP4 und MOV mit H.264. `at` ist die Stelle im Video als Anteil der Länge von 0 bis 1, Standard 0,5; ein Wert außerhalb ergibt `invalid-params`; bei Bilddateien hat `at` keine Wirkung. Das Ergebnis ist ein Standbild als JPEG-Data-URL, `{ url, width, height, duration }`, mit `duration` als Länge des Videos in Sekunden. Ein Video, das der Host nicht lesen kann, ergibt `unsupported`. Der Host darf Vorschauen zwischenspeichern, außerhalb des Workspace und nur, solange sich Pfad, Größe und Änderungszeit der Datei nicht ändern.
 - **Verborgenes:** `fs.*` liefert keine Einträge, deren Name mit `.` beginnt, und nichts aus `@Secret/`.
 - **Grenzen:** `fs.tree` bricht bei mehr als 50.000 Einträgen ab und setzt `truncated`.
 - **Nur lesen:** `api: 1` hat keine Methode, die eine Datei des Workspace schreibt.
@@ -56,6 +57,10 @@ const info = await aibos.ready;
 if (info.capabilities.includes('fs.thumbnail')) {
   const { url } = await aibos.call('fs.thumbnail', { path: 'bilder/foto.jpg', size: 128 });
   img.src = url;
+}
+if (info.capabilities.includes('fs.thumbnail.video')) {
+  const { url, duration } = await aibos.call('fs.thumbnail', { path: 'filme/clip.mp4', size: 256, at: 0.37 });
+  still.src = url;
 }
 ```
 

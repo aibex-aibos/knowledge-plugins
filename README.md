@@ -22,7 +22,7 @@ Danach steht die Regel *Plugin-Interface* im Master-Kontext des Projekts und sei
 | `knowledge/@@Plugins/00 Regeln.md` | Begriffe, feste Regeln für Plugin und Host, Handgriff mit `plugin-check` |
 | `knowledge/@@Plugins/01 Plugin schreiben.md` | Aufbau, Schritte und ein vollständiges Beispiel |
 | `knowledge/@@Plugins/02 plugin.json.md` | Felder und Gültigkeit der Beschreibung, Befehle und Ziele |
-| `knowledge/@@Plugins/03 Host-API.md` | Brücke, Methoden (mit `fs.thumbnail` für Vorschaubilder), Ereignisse, Fehler, Rechte, Versionen |
+| `knowledge/@@Plugins/03 Host-API.md` | Brücke, Methoden (mit `fs.thumbnail` für Vorschaubilder aus Bildern und Videos), Ereignisse, Fehler, Rechte, Versionen |
 | `knowledge/@@Plugins/04 Host bauen.md` | Pflichten eines Hosts, Hinweise je Plattform, Prüfliste |
 | `knowledge/@@Plugins/05 Web-Basis.md` | Web-Techniken, auf die sich eine Ansicht verlassen darf, und Stand der Prüfung |
 | `commands/plugin-check` | Befehl für `aibos --run plugin-check`; Bash-Hülle um `check/plugin_check.py` |
