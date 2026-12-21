@@ -1,10 +1,10 @@
 name: knowledge-plugins
-version: 0.3.0
+version: 0.4.0-rc1
 type: knowledge
 description: "Plugin-Regel von AIbex AIBOS — das Plugin-Interface für native AIBOS-Apps, mit Referenz und Prüfbefehl"
 requires:
   aibos: ">=0.8,<1.0"
 contents:
-  commands: [plugin-check]
+  commands: [plugin-check, plugin-preview]
   knowledge: true
 license: Apache-2.0

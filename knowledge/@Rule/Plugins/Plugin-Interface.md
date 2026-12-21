@@ -7,6 +7,7 @@ Das Paket `knowledge-plugins` legt das **AIBOS-Plugin-Interface** (`api: 1`) fes
 | Aufgabe | Dokument in `@@Plugins/` |
 |---|---|
 | ein Plugin bauen oder ändern | `01 Plugin schreiben.md`, dann `02 plugin.json.md` |
+| ein Plugin ohne Host im Browser ausprobieren (`plugin-preview`) | `01 Plugin schreiben.md`, *Entwickeln im Browser* |
 | ein Feld von `plugin.json` oder Befehle und Ziele klären | `02 plugin.json.md` |
 | eine Methode, ein Ereignis, einen Fehler oder ein Recht nachsehen | `03 Host-API.md` |
 | eine Host-App bauen oder prüfen, gleich für welche Plattform | `04 Host bauen.md` |

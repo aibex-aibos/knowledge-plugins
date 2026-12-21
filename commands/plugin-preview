@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# knowledge-plugins: Hülle für "aibos --run plugin-preview <plugin-ordner> [--target <ordner>] [--port <n>] [--open]".
+# Startet einen Webserver auf 127.0.0.1 mit der Attrappe der Host-API; Python ab 3.9, nur Standardbibliothek.
+pkg="${AIBOS_PACKAGE:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
+exec python3 -I "$pkg/check/plugin_preview.py" "$@"
